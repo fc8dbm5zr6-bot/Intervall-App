@@ -39,7 +39,7 @@ export default function ProgressBorder({ timer, showPercent }) {
   const native = needsTopInset();
   // Native iOS: push top down below Dynamic Island (59px safe area + gap)
   const topInset = native ? 62 : 0;
-  const bottomInset = 0;
+  const bottomInset = native ? 34 : 0;
   const r = 30;
 
   const x1 = 0;
