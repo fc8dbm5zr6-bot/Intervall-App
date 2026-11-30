@@ -7,8 +7,11 @@ const PHASE_COLORS = {
   roundRest: '#3b82f6',
 };
 
-function isNativeIOS() {
-  return window.Capacitor?.isNativePlatform?.() && window.Capacitor?.getPlatform?.() === 'ios';
+function needsTopInset() {
+  const isNativeIOS = window.Capacitor?.isNativePlatform?.() && window.Capacitor?.getPlatform?.() === 'ios';
+  const isStandalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+  const hasNotch = window.screen.height >= 812 && /iPhone|iPad/.test(navigator.userAgent);
+  return isNativeIOS || (isStandalone && hasNotch);
 }
 
 export default function ProgressBorder({ timer, showPercent }) {
@@ -33,7 +36,7 @@ export default function ProgressBorder({ timer, showPercent }) {
 
   const { w, h } = dims;
   const strokeWidth = 24;
-  const native = isNativeIOS();
+  const native = needsTopInset();
   // Native iOS: push top down below Dynamic Island (59px safe area + gap)
   const topInset = native ? 62 : 0;
   const bottomInset = 0;
