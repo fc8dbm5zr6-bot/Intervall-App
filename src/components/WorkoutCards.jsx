@@ -26,12 +26,13 @@ function EditModal({ label, value, isTime, onSave, onClose, min = 0, max = 300, 
   );
 }
 
+const base = import.meta.env.BASE_URL;
 const CARDS = [
-  { key: 'workTime',  label: 'Aktivität',    icon: '/icon-play.png',   color: 'work',      isTime: true,  min: 5,  max: 300, step: 5 },
-  { key: 'restTime',  label: 'Pause',        icon: '/icon-pause.png',  color: 'rest',      isTime: true,  min: 0,  max: 120, step: 5 },
-  { key: 'exercises', label: 'Übungen',      icon: '/icon-bicep.png',  color: 'neutral',   isTime: false, min: 1,  max: 20,  step: 1 },
-  { key: 'rounds',    label: 'Runden',       icon: '/icon-rounds.png', color: 'rounds',    isTime: false, min: 1,  max: 20,  step: 1 },
-  { key: 'roundRest', label: 'Rundenpause',  icon: '/icon-timer.png',  color: 'roundrest', isTime: true,  min: 0,  max: 300, step: 10 },
+  { key: 'workTime',  label: 'Aktivität',    icon: `${base}icon-play.png`,   color: 'work',      isTime: true,  min: 5,  max: 300, step: 5 },
+  { key: 'restTime',  label: 'Pause',        icon: `${base}icon-pause.png`,  color: 'rest',      isTime: true,  min: 0,  max: 120, step: 5 },
+  { key: 'exercises', label: 'Übungen',      icon: `${base}icon-bicep.png`,  color: 'neutral',   isTime: false, min: 1,  max: 20,  step: 1 },
+  { key: 'rounds',    label: 'Runden',       icon: `${base}icon-rounds.png`, color: 'rounds',    isTime: false, min: 1,  max: 20,  step: 1 },
+  { key: 'roundRest', label: 'Rundenpause',  icon: `${base}icon-timer.png`,  color: 'roundrest', isTime: true,  min: 0,  max: 300, step: 10 },
 ];
 
 export default function WorkoutCards({ params, onChange }) {
